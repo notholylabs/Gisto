@@ -13,6 +13,7 @@ import {
   WorldRouterIcon,
   AtlaraIcon,
   RequestyIcon,
+  NotHolyIcon,
 } from '@/components/icons';
 import { MINIMAX_TEXT_MODELS } from '@/constants/minimax-models';
 
@@ -262,6 +263,23 @@ const aiProviders = {
       { value: 'deepseek/deepseek-chat', label: '💸 DeepSeek Chat' },
       { value: 'openai/gpt-5.4', label: '🔥 GPT-5.4' },
       { value: 'anthropic/claude-sonnet-5-5', label: '🔥 Claude Sonnet 5.5' },
+    ],
+  },
+  notholy: {
+    label: 'NotHoly',
+    description: 'Abliterated open-weight models for offensive security',
+    icon: NotHolyIcon,
+    apiKeyUrl: 'https://notholy.com/console/api-keys',
+    apiKeyField: 'notholyApiKey',
+    protocol: 'openai',
+    baseUrl: 'https://api.notholy.com/v1',
+    modelOptions: [
+      { value: 'notholy-vector', label: 'NotHoly Vector Flash 1017' },
+      { value: 'notholy-vector-1214', label: 'NotHoly Vector Flash 1214' },
+      { value: 'notholy-pulse', label: 'NotHoly Pulse Flash' },
+      { value: 'notholy-shade', label: 'NotHoly Shade' },
+      { value: 'notholy-specter', label: 'NotHoly Specter' },
+      { value: 'notholy-wraith', label: 'NotHoly Wraith' },
     ],
   },
 } satisfies Record<string, AiProvider>;

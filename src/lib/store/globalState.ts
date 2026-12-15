@@ -245,6 +245,7 @@ export const defaultSettings: SettingsType = {
     worldrouterApiKey: '',
     atlaraApiKey: '',
     requestyApiKey: '',
+    notholyApiKey: '',
     model: 'meta-llama/llama-3.2-3b-instruct:free',
     temperature: 0.2,
     cleanJson: true,

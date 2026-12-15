@@ -573,3 +573,27 @@ describe('registry-driven model listing', () => {
     expect(urls).toContain(`${provider.baseUrl}/models`);
   });
 });
+
+describe('NotHoly models', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('lists models without a key because the endpoint is public', async () => {
+    mockSettings.ai = { notholyApiKey: '' };
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          data: [{ id: 'notholy-vector', name: 'NotHoly Vector Flash 1017', object: 'model' }],
+        }),
+        { status: 200 }
+      )
+    );
+
+    await expect(fetchModels('notholy')).resolves.toEqual([
+      { id: 'notholy-vector', name: 'NotHoly Vector Flash 1017' },
+    ]);
+    expect(fetchSpy.mock.calls[0][0]).toBe('https://api.notholy.com/v1/models');
+    expect(fetchSpy.mock.calls[0][1]?.headers).toEqual({});
+  });
+});
